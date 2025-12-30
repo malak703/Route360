@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in or Register — Route 360</title>
+
+  <!-- dashboard styles (kept as-is) -->
+  <!-- <link rel="stylesheet" href="/src/Dashboard page/dashboard.css"> -->
+  <link rel="stylesheet" href="./dashboard.css">
+
+  <link rel="stylesheet" href="./auth.css">
+  <script src="./auth.js" defer></script>
+  
+
+  <!-- auth page styles (new external file) -->
+  <!-- <link rel="stylesheet" href="/src/Auth page/auth.css"> -->
+</head>
+
+<body>
+
+
+
+  <main class="auth-main">
+    <div class="auth-card" id="authCard">
+      <h2 class="auth-title">Welcome to Route 360</h2>
+
+      <!-- tab controls -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+        <button type="button" id="tabSignIn" class="tab-btn active" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="tabRegister" class="tab-btn" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <!-- Sign in form -->
+      <form id="signInForm" class="auth-form" autocomplete="on" data-view="signin" novalidate>
+        <label class="label" for="siEmail">Email</label>
+        <input id="siEmail" name="email" class="text-input" type="email" autocomplete="email" required>
+
+        <label class="label" for="siPassword">Password</label>
+        <input id="siPassword" name="password" class="text-input" type="password" autocomplete="current-password" required>
+
+        <div class="form-actions auth-actions">
+          <button type="submit" class="btn">Sign in</button>
+          <a class="home-link" id="gotoRegisterLink" href="#">Create account</a>
+        </div>
+
+        <p id="siMsg" class="muted small" aria-live="polite"></p>
+      </form>
+
+      <!-- Register form -->
+      <form id="registerForm" class="auth-form hidden" autocomplete="on" data-view="register" novalidate>
+        <label class="label" for="regName">Full name</label>
+        <input id="regName" name="name" class="text-input" type="text" autocomplete="name" required>
+
+        <label class="label" for="regEmail">Email</label>
+        <input id="regEmail" name="email" class="text-input" type="email" autocomplete="email" required>
+
+        <label class="label" for="regPassword">Password</label>
+        <input id="regPassword" name="password" class="text-input" type="password" minlength="6" autocomplete="new-password" required>
+
+        <div class="form-actions auth-actions">
+          <button type="submit" class="btn">Register</button>
+          <a class="home-link" id="gotoSignInLink" href="#">Have an account? Sign in</a>
+        </div>
+
+        <p id="regMsg" class="muted small" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- your helpers -->
+  <!-- <script src="/src/Auth page/auth.js" defer></script> -->
+
+  <!-- your logic unchanged -->
+  <!-- <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabRegister = document.getElementById('tabRegister');
+      const signInForm = document.getElementById('signInForm');
+      const registerForm = document.getElementById('registerForm');
+      const gotoRegisterLink = document.getElementById('gotoRegisterLink');
+      const gotoSignInLink = document.getElementById('gotoSignInLink');
+
+      const siEmail = document.getElementById('siEmail');
+      const siPassword = document.getElementById('siPassword');
+      const siMsg = document.getElementById('siMsg');
+
+      const regName = document.getElementById('regName');
+      const regEmail = document.getElementById('regEmail');
+      const regPassword = document.getElementById('regPassword');
+      const regMsg = document.getElementById('regMsg');
+
+      function showView(view) {
+        const isSignIn = view === 'signin';
+        tabSignIn.classList.toggle('active', isSignIn);
+        tabRegister.classList.toggle('active', !isSignIn);
+        tabSignIn.setAttribute('aria-selected', isSignIn);
+        tabRegister.setAttribute('aria-selected', !isSignIn);
+
+        signInForm.classList.toggle('hidden', !isSignIn);
+        registerForm.classList.toggle('hidden', isSignIn);
+
+        siMsg.textContent = '';
+        regMsg.textContent = '';
+      }
+
+      tabSignIn.addEventListener('click', (e) => { e.preventDefault(); showView('signin'); });
+      tabRegister.addEventListener('click', (e) => { e.preventDefault(); showView('register'); });
+      gotoRegisterLink.addEventListener('click', (e) => { e.preventDefault(); showView('register'); });
+      gotoSignInLink.addEventListener('click', (e) => { e.preventDefault(); showView('signin'); });
+
+      signInForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        siMsg.textContent = '';
+
+        const email = siEmail.value.trim().toLowerCase();
+        const password = siPassword.value;
+
+        const users = getAllUsers();
+        const user = users.find(u => u.email === email);
+        if (!user) { siMsg.textContent = 'No account found with that email.'; return; }
+
+        try {
+          const hash = await hashString(password);
+          if (hash !== user.passwordHash) { siMsg.textContent = 'Incorrect password.'; return; }
+
+          setCurrentUserId(user.id);
+          window.location.replace('/src/Dashboard Page/dashboard.html');
+        } catch (err) {
+          console.error(err);
+          siMsg.textContent = 'Sign in failed — try again.';
+        }
+      });
+
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        regMsg.textContent = '';
+
+        const name = regName.value.trim();
+        const email = regEmail.value.trim().toLowerCase();
+        const password = regPassword.value;
+
+        if (!name || !email || !password) {
+          regMsg.textContent = 'Please provide name, email and password.';
+          return;
+        }
+
+        try {
+          const existing = getAllUsers();
+          if (existing.some(u => u.email === email)) {
+            regMsg.textContent = 'An account with this email already exists.';
+            return;
+          }
+
+          const passwordHash = await hashString(password);
+          const id = 'u_' + Date.now();
+          const user = { id, name, email, passwordHash, createdAt: new Date().toISOString() };
+
+          existing.push(user);
+          saveAllUsers(existing);
+
+          setCurrentUserId(id);
+          window.location.href = '/src/Dashboard Page/dashboard.html';
+        } catch (err) {
+          console.error(err);
+          regMsg.textContent = 'Registration failed — try again.';
+        }
+      });
+
+      showView('signin');
+    });
+  </script> -->
+</body>
+</html>

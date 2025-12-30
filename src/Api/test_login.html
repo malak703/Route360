@@ -1,0 +1,35 @@
+<!-- <!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Test Login</title></head>
+<body>
+  <h2>Test Login</h2>
+  <p>Use the SAME email/password you just registered with.</p>
+
+  <label>Email <input id="email" /></label>
+  <label>Password <input id="pass" type="password" /></label>
+  <button id="btn">Login</button>
+
+  <pre id="out"></pre>
+
+  <script>
+    const out = document.getElementById("out");
+    document.getElementById("btn").addEventListener("click", async () => {
+      const base = location.pathname.split("/src/")[0];
+      const url = `${base}/src/Api/login.php`;
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("pass").value;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password })
+      });
+
+      const text = await res.text();
+      out.textContent = `STATUS: ${res.status}\n\n${text}`;
+    });
+  </script>
+</body>
+</html> -->
