@@ -91,7 +91,7 @@ nav::after {
     align-items: center;
     justify-content: center;        
     position: relative;
-    background-image: url(/src/Public/HomepageBg.png);
+    background-image: url(../Public/HomepageBg.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

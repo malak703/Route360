@@ -7,15 +7,15 @@
   <title>Globe — Route 360</title>
 
   <!-- your main css -->
-  <link rel="stylesheet" href="/src/Dashboard page/dashboard.css">
-  <link rel="stylesheet" href="/src/Globe Page/globe.css">
+  <link rel="stylesheet" href="../Dashboard%20page/dashboard.css">
+  <link rel="stylesheet" href="../Globe%20Page/globe.css">
 </head>
 <body>
 
   <div id="root"></div>
 
-  <!-- auth helpers -->
-  <script src="/src/Auth page/auth.js"></script>
+  <!-- auth helpers (provides getCurrentUserId / logout / apiUrl / basePath) -->
+  <script src="../Auth page/auth-helpers.js"></script>
 
   <!-- React via CDN (no node needed) -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -31,7 +31,7 @@
   <script src="https://unpkg.com/d3-geo"></script>
 
   <!-- Your React code -->
-  <script type="text/babel" src="/src/Globe Page/globe.jsx"></script>
+  <script type="text/babel" src="../Globe%20Page/globe.jsx"></script>
 
 </body>
 </html>

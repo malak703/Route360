@@ -56,9 +56,17 @@
           <input class="file-input" type="file" id="coverInput" accept="image/*">
         </div>
 
-        <div class="modal-right">
-          <label class="label">Trip title</label>
+       <div class="modal-right">
+         <!-- <label class="label">Trip title</label>
           <input id="titleInput" class="text-input" type="text" placeholder="e.g. Trip to Tokyo and Kyoto">
+          <label for="countryInput">Country</label> -->
+
+        <label for="countryInput">Country</label>
+        <div class="autocomplete">
+          <input id="countryInput" type="text" placeholder="Start typing a country..." autocomplete="off" />
+          <div id="countrySuggestions" class="autocomplete-list hidden"></div>
+        </div>
+
 
           <div class="form-row">
             <div class="col">

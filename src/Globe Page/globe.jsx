@@ -1,9 +1,15 @@
 const { useEffect, useMemo, useRef, useState } = React;
 
 function GlobePage() {
+  // Keep paths working even if the project folder name contains spaces.
+  const basePath = () => location.pathname.split("/src/")[0];
+  const authUrl = () => `${basePath()}/src/Auth%20page/auth.html`;
+  const dashboardUrl = () => `${basePath()}/src/Dashboard%20page/dashboard.html`;
+
+  // auth-helpers.js defines getCurrentUserId(). (globe.html now loads it)
   const userId = (window.getCurrentUserId && getCurrentUserId()) || null;
   if (!userId) {
-    window.location.replace("/src/Auth Page/auth.html");
+    window.location.replace(authUrl());
     return null;
   }
 
@@ -387,8 +393,10 @@ function GlobePage() {
   };
 
   const signOut = () => {
-    clearCurrentUserId();
-    window.location.replace("/src/Auth page/auth.html");
+    // Keep consistent with other pages: clear local session then go to auth.
+    localStorage.removeItem("route360_currentUser");
+    localStorage.removeItem("route360_currentUserId");
+    window.location.replace(authUrl());
   };
 
   return (
@@ -397,7 +405,7 @@ function GlobePage() {
 
       <aside className="side-panel">
         <div className="top-row">
-          <a className="backlink" href="/src/Dashboard Page/dashboard.html">← Back</a>
+          <a className="backlink" href={dashboardUrl()}>← Back</a>
           <button className="btn-ghost" onClick={signOut}>Sign out</button>
         </div>
 

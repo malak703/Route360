@@ -7,6 +7,45 @@
   --shadow-weak: rgba(0,0,0,0.06);
   --shadow-strong: rgba(0,0,0,0.28);
 }
+/* /////////////////////////////////////////////////// */
+/* ---- Country autocomplete in modal ---- */
+.autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+#countrySuggestions.autocomplete-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  max-height: 180px;
+  overflow-y: auto;
+
+  z-index: 99999; /* above modal content */
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+#countrySuggestions.autocomplete-list div {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#countrySuggestions.autocomplete-list div:hover {
+  background: #f3f3f3;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* /////////////////////////////////////////////////// */
 
 /* ---------- base ---------- */
 html,body{height:100%}
